@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PILLOW - Developer pillow</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+html,body{height:100%;width:100%;overflow:hidden;background:black;color:white}
+
+/* ================= HERO ================= */
+.hero{
+position:relative;
+height:100vh;
+width:100vw;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+transition:1s;
+overflow:hidden;
+}
+.hero.blur{filter:blur(15px);transform:scale(1.05);}
+.hero video{
+position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+}
+.overlay{
+position:absolute;inset:0;
+background:linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.7));
+z-index:1;
+}
+.content{position:relative;z-index:2;}
+
+h1{
+font-size:80px;
+letter-spacing:10px;
+background:linear-gradient(90deg,red,orange,yellow,green,cyan,blue,violet,red);
+background-size:400%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:rainbowMove 6s linear infinite;
+}
+@keyframes rainbowMove{
+0%{background-position:0%;}
+100%{background-position:400%;}
+}
+
+.login-btn{
+margin-top:40px;
+padding:22px 90px;
+font-size:26px;
+border-radius:18px;
+border:4px solid #333;
+background:linear-gradient(135deg,#5ecbff,#b77dff);
+color:white;
+cursor:pointer;
+transition:0.4s;
+box-shadow:10px 10px 0px #333;
+}
+.login-btn:hover{transform:translateY(-6px);}
+
+/* ================= MODAL ================= */
+.modal{
+position:fixed;inset:0;display:flex;justify-content:center;align-items:center;
+background:rgba(0,0,0,0.5);opacity:0;pointer-events:none;transition:0.4s;z-index:10;
+}
+.modal.active{opacity:1;pointer-events:auto;}
+.login-box{
+width:360px;padding:35px;border-radius:20px;border:4px solid #333;
+background:linear-gradient(135deg,#5ecbff,#b77dff);
+box-shadow:12px 12px 0px #333;
+transform:scale(0.5);
+transition:0.4s cubic-bezier(.34,1.56,.64,1);
+}
+.modal.active .login-box{transform:scale(1);}
+.login-box input{
+width:100%;padding:14px;margin-bottom:18px;border-radius:12px;border:3px solid #333;
+}
+.enter-btn{
+width:100%;padding:14px;border-radius:12px;border:none;background:#333;
+color:white;cursor:pointer;font-weight:bold;
+}
+
+/* ================= SECOND PAGE ================= */
+.second-page{
+position:fixed;inset:0;display:flex;justify-content:center;align-items:center;
+opacity:0;pointer-events:none;transition:1s;color:white;
+}
+.second-page.active{opacity:1;pointer-events:auto;}
+.second-bg{
+position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+}
+.glass-box{
+position:relative;z-index:2;padding:80px 110px;border-radius:40px;
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(40px) saturate(160%);
+border:1px solid rgba(255,255,255,0.4);
+box-shadow:0 0 60px rgba(0,0,0,0.5);
+text-align:center;
+}
+.type-text{font-size:60px;font-weight:bold;letter-spacing:4px;line-height:1.4;}
+.white-text{color:white;}
+.purple-gradient{
+background:linear-gradient(90deg,#d400ff,#9d4edd,#5a189a,#7b2cbf,#c77dff);
+background-size:400%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:textMove 6s linear infinite;
+}
+@keyframes textMove{
+0%{background-position:0%;}
+100%{background-position:400%;}
+}
+.loading{margin-top:30px;font-size:22px;}
+.dots::after{
+content:"";animation:dots 1.5s infinite steps(4);
+}
+@keyframes dots{
+0%{content:"";}
+25%{content:".";}
+50%{content:"..";}
+75%{content:"...";}
+100%{content:"";}
+}
+
+/* ================= THIRD PAGE ================= */
+.third-page{
+position:fixed;inset:0;
+display:flex;flex-direction:column;
+opacity:0;pointer-events:none;transition:1s;
+overflow:hidden;
+}
+.third-page.active{opacity:1;pointer-events:auto;}
+
+.third-bg{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:0;
+}
+
+.third-overlay{
+position:absolute;
+inset:0;
+background:radial-gradient(circle at center,rgba(0,0,0,0.3),rgba(0,0,0,0.9));
+z-index:1;
+}
+
+.navbar{
+display:flex;justify-content:space-between;align-items:center;
+padding:25px 60px;z-index:2;position:relative;
+}
+.navbar .logo{font-weight:bold;font-size:22px;}
+.navbar .menu{display:flex;gap:30px;color:#aaa;}
+
+.hero3{
+flex:1;display:flex;justify-content:center;align-items:center;
+flex-direction:column;text-align:center;
+position:relative;z-index:2;
+}
+.hero3 h2{font-size:48px;margin-bottom:20px;}
+.hero3 p{color:#ccc;margin-bottom:30px;}
+.cta{
+padding:15px 40px;border-radius:30px;background:#7cff00;
+border:none;cursor:pointer;font-weight:bold;
+}
+
+/* network sphere */
+.sphere{
+position:absolute;width:450px;height:450px;border-radius:50%;
+border:1px solid rgba(255,255,255,0.15);
+top:50%;left:50%;
+transform:translate(-50%,-50%);
+animation:spin 25s linear infinite;
+z-index:1;
+}
+@keyframes spin{
+from{transform:translate(-50%,-50%) rotate(0deg);}
+to{transform:translate(-50%,-50%) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero" id="hero">
+<video autoplay muted loop playsinline>
+<source src="บบ.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+<div class="content">
+<h1>PILLOW</h1>
+<div class="subtitle">Developer pillow</div>
+<button class="login-btn" id="loginBtn">LOGIN</button>
+</div>
+</section>
+
+<div class="modal" id="modal">
+<div class="login-box">
+<input type="text" placeholder="Username">
+<input type="password" placeholder="Password">
+<button class="enter-btn" id="enterBtn">ENTER ZONE</button>
+</div>
+</div>
+
+<div class="second-page" id="secondPage">
+<video class="second-bg" autoplay muted loop playsinline>
+<source src="ยบ.mp4" type="video/mp4">
+</video>
+<div class="glass-box">
+<div class="type-text">
+<span class="white-text">Welcome To My</span><br>
+<span class="purple-gradient">Pillow Website.</span>
+</div>
+<div class="loading">
+กำลังโหลด<span class="dots"></span>
+</div>
+</div>
+</div>
+
+<div class="third-page" id="thirdPage">
+
+<!-- วิดีโอพื้นหลังหน้า 3 -->
+<video class="third-bg" autoplay muted loop playsinline>
+<source src="กน.mp4" type="video/mp4">
+</video>
+
+<div class="third-overlay"></div>
+
+<div class="navbar">
+<div class="logo">Pillow</div>
+<div class="menu">
+<div>Feature</div>
+<div>Pricing</div>
+<div>Community</div>
+</div>
+</div>
+
+<div class="hero3">
+<h2>Explore the Future of Pillow Web</h2>
+<p>Secure, fast and modern developer platform</p>
+<button class="cta">Get Started</button>
+</div>
+
+<div class="sphere"></div>
+</div>
+
+<script>
+const loginBtn=document.getElementById("loginBtn");
+const modal=document.getElementById("modal");
+const enterBtn=document.getElementById("enterBtn");
+const hero=document.getElementById("hero");
+const secondPage=document.getElementById("secondPage");
+const thirdPage=document.getElementById("thirdPage");
+
+loginBtn.onclick=()=>modal.classList.add("active");
+
+enterBtn.onclick=()=>{
+modal.classList.remove("active");
+hero.classList.add("blur");
+
+setTimeout(()=>{
+secondPage.classList.add("active");
+
+setTimeout(()=>{
+secondPage.classList.remove("active");
+thirdPage.classList.add("active");
+},5000);
+
+},1000);
+};
+</script>
+
+</body>
+</html>
